@@ -1,0 +1,10 @@
+{
+  "domain": "Engenharia de Software / Engenharia de Requisitos",
+  "description": "Plataforma web para apoiar a Engenharia de Requisitos orientada a personas com o uso de Modelos de Linguagem de Grande Porte (LLMs). A plataforma integra duas metodologias de pesquisa: a SmartPATHY, que gera personas no formato do framework PATHY a partir do contexto de uma aplicação, e a PATHY4RE, que utiliza a persona gerada para elicitar requisitos funcionais e não funcionais com priorização e rastreabilidade. Hoje essas metodologias são aplicadas manualmente: o usuário copia prompts para ferramentas de conversação com LLMs, transfere a persona de uma etapa para outra e organiza os resultados por conta própria. A plataforma deve automatizar esse fluxo, desde a descrição do projeto de software até a exportação da persona e dos requisitos.",
+  "additionalContext": "Os usuários da plataforma são engenheiros de requisitos, analistas de sistemas, desenvolvedores, profissionais de UX/IHC e estudantes de Engenharia de Software. Eles conhecem Engenharia de Requisitos, mas não necessariamente sabem escrever prompts ou usar LLMs. A plataforma também será usada por pesquisadores da Universidade Federal do Amazonas em estudos empíricos com estudantes. Os artefatos gerados precisam ser revisados pelo usuário e compartilhados com a equipe.",
+  "techExperienceLevel": [
+    "low",
+    "moderate",
+    "high"
+  ]
+}

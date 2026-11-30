@@ -1,0 +1,245 @@
+{
+  "exportedAt": "2026-11-16T23:33:21.127Z",
+  "project": {
+    "name": "SmartPATHY (TCC) - experiência moderate",
+    "domain": "Engenharia de Software / Engenharia de Requisitos",
+    "description": "Plataforma web para apoiar a Engenharia de Requisitos orientada a personas com o uso de Modelos de Linguagem de Grande Porte (LLMs). A plataforma integra duas metodologias de pesquisa: a SmartPATHY, que gera personas no formato do framework PATHY a partir do contexto de uma aplicação, e a PATHY4RE, que utiliza a persona gerada para elicitar requisitos funcionais e não funcionais com priorização e rastreabilidade. Hoje essas metodologias são aplicadas manualmente: o usuário copia prompts para ferramentas de conversação com LLMs, transfere a persona de uma etapa para outra e organiza os resultados por conta própria. A plataforma deve automatizar esse fluxo, desde a descrição do projeto de software até a exportação da persona e dos requisitos.",
+    "additionalContext": "Os usuários da plataforma são engenheiros de requisitos, analistas de sistemas, desenvolvedores, profissionais de UX/IHC e estudantes de Engenharia de Software. Eles conhecem Engenharia de Requisitos, mas não necessariamente sabem escrever prompts ou usar LLMs. A plataforma também será usada por pesquisadores da Universidade Federal do Amazonas em estudos empíricos com estudantes. Os artefatos gerados precisam ser revisados pelo usuário e compartilhados com a equipe."
+  },
+  "personas": [
+    {
+      "name": "Lucas Andrade",
+      "profile": {
+        "name": "Lucas Andrade",
+        "age": 28,
+        "techExperienceLevel": "moderate",
+        "who": {
+          "profession": "Analista de Sistemas Júnior",
+          "educationLevel": "Bacharelado em Ciência da Computação",
+          "selfDescription": "Sou um profissional focado na organização e qualidade dos projetos, sempre buscando otimizar tarefas de documentação para focar na solução de problemas.",
+          "fearsConcernsFrustrations": "Sente receio de omitir requisitos importantes do projeto e fica frustrado ao ter que copiar e colar informações repetidamente entre ferramentas de IA e documentos."
+        },
+        "context": {
+          "routineTasks": "Elabora documentos de especificação de requisitos, mapeia perfis de usuários em editores de texto e faz a gestão das demandas da equipe em painéis de tarefas."
+        },
+        "experienceWithTechnology": {
+          "likedParts": "Gosta de interfaces limpas, fluxos guiados e recursos de automação que reduzem o trabalho braçal sem complicar o uso.",
+          "dislikedParts": "Detesta interfaces poluídas com opções ocultas e sistemas que exigem configurações avançadas ou criação manual de prompts detalhados.",
+          "devicesUsed": "Notebook corporativo com sistema operacional Windows e smartphone Android para comunicação diária.",
+          "howLearnsNewApplications": "Aprende explorando as telas de forma autônoma, recorrendo a guias rápidos ou pedindo ajuda a colegas quando surge alguma dúvida.",
+          "stepByStepOrShortcuts": "Usa atalhos comuns para ações diárias, mas prefere seguir um assistente passo a passo ao utilizar funcionalidades mais complexas.",
+          "informationProcessingStyle": "Prefere visualizações estruturadas em cartões, listas e resumos visuais, passando o olho rapidamente pelas partes principais antes de se aprofundar.",
+          "virtualSocialBehaviour": "Utiliza bastante plataformas de chat como Teams e Slack para compartilhar documentos e discutir pendências do projeto com seus colegas."
+        },
+        "problems": {
+          "routineProblems": "Leva muito tempo para criar personas detalhadas manualmente e estruturar os requisitos associados, além de perder o histórico dos dados gerados por ferramentas de chat externas.",
+          "howApplicationCanHelp": "A plataforma pode automatizar todo o fluxo entre a especificação da aplicação e a exportação dos requisitos, eliminando a manipulação manual de prompts e integrando as etapas do PATHY num só lugar."
+        },
+        "existingSolutions": {
+          "existingTechnologies": "Ferramentas de conversação com IA (como ChatGPT), planilhas eletrônicas e editores de texto para registro de documentos.",
+          "positiveCharacteristics": "A rapidez das IAs para gerar insights iniciais e a liberdade de formatação dos editores de texto.",
+          "negativeCharacteristics": "O retrabalho de transferir informações manualmente entre ferramentas e a ausência de priorização e rastreabilidade dos requisitos elicitados."
+        }
+      },
+      "functionalRequirements": [
+        {
+          "code": "FR1",
+          "type": "functional",
+          "description": "O sistema deve permitir a insercao e o cadastro da descricao do contexto de uma aplicacao de software.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "C1",
+            "P2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR2",
+          "type": "functional",
+          "description": "O sistema deve gerar automaticamente personas no formato do framework PATHY com base no contexto do projeto.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "S2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR3",
+          "type": "functional",
+          "description": "O sistema deve permitir a revisao e edicao dos dados da persona gerada antes de prosseguir para a elicitacao.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "W3",
+            "C1"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR4",
+          "type": "functional",
+          "description": "O sistema deve elicitar requisitos funcionais e nao funcionais a partir da persona gerada usando LLMs.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "S2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR5",
+          "type": "functional",
+          "description": "O sistema deve classificar os requisitos elicitados segundo a tecnica MoSCoW e definir prioridades de execucao.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "S3",
+            "W3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR6",
+          "type": "functional",
+          "description": "O sistema deve associar cada requisito elicitado aos codigos PATHY da persona que o motivaram para garantir a rastreabilidade.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "S3",
+            "W4"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR7",
+          "type": "functional",
+          "description": "O sistema deve oferecer um assistente passo a passo guiando o usuario desde o cadastro ate a exportacao final.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E1",
+            "E5",
+            "P2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR8",
+          "type": "functional",
+          "description": "O sistema deve permitir a exportacao da persona e dos requisitos em formatos estruturados como JSON e PDF.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E7",
+            "C1",
+            "S1"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR9",
+          "type": "functional",
+          "description": "O sistema deve manter um historico centralizado dos projetos, personas e requisitos previamente gerados.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "P1",
+            "W4"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR10",
+          "type": "functional",
+          "description": "O sistema deve exibir os requisitos elicitados organizados visualmente em cartao e lista.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E6",
+            "E1"
+          ],
+          "edited": false
+        }
+      ],
+      "nonFunctionalRequirements": [
+        {
+          "code": "NFR1",
+          "type": "non_functional",
+          "description": "O sistema nao deve exigir que o usuario elabore ou configure prompts manualmente para interagir com o modelo de linguagem.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E2",
+            "W4",
+            "S3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR2",
+          "type": "non_functional",
+          "description": "A interface do sistema deve ser limpa e intuitiva, sem opcoes ocultas ou excesso de elementos visuais.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E1",
+            "E2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR3",
+          "type": "non_functional",
+          "description": "O sistema deve ser compativel e otimizado para uso em navegadores web em notebooks com sistema operacional Windows.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR4",
+          "type": "non_functional",
+          "description": "O sistema deve fornecer um guia rapido interativo de orientacao para novos usuarios durante a navegacao.",
+          "moscow": "could",
+          "priority": "low",
+          "derivedFrom": [
+            "E4"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR5",
+          "type": "non_functional",
+          "description": "O sistema deve processar a geracao automatica de personas e requisitos em um tempo maximo de resposta de 45 segundos.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "S2",
+            "W3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR6",
+          "type": "non_functional",
+          "description": "O sistema deve garantir o armazenamento seguro e persistente dos dados do projeto contra perdas acidentais de informacao.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "W4",
+            "P1"
+          ],
+          "edited": false
+        }
+      ]
+    }
+  ]
+}

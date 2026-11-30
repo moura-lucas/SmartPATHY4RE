@@ -1,0 +1,254 @@
+{
+  "exportedAt": "2026-11-16T23:33:20.919Z",
+  "project": {
+    "name": "SmartPATHY (TCC) - experiência low",
+    "domain": "Engenharia de Software / Engenharia de Requisitos",
+    "description": "Plataforma web para apoiar a Engenharia de Requisitos orientada a personas com o uso de Modelos de Linguagem de Grande Porte (LLMs). A plataforma integra duas metodologias de pesquisa: a SmartPATHY, que gera personas no formato do framework PATHY a partir do contexto de uma aplicação, e a PATHY4RE, que utiliza a persona gerada para elicitar requisitos funcionais e não funcionais com priorização e rastreabilidade. Hoje essas metodologias são aplicadas manualmente: o usuário copia prompts para ferramentas de conversação com LLMs, transfere a persona de uma etapa para outra e organiza os resultados por conta própria. A plataforma deve automatizar esse fluxo, desde a descrição do projeto de software até a exportação da persona e dos requisitos.",
+    "additionalContext": "Os usuários da plataforma são engenheiros de requisitos, analistas de sistemas, desenvolvedores, profissionais de UX/IHC e estudantes de Engenharia de Software. Eles conhecem Engenharia de Requisitos, mas não necessariamente sabem escrever prompts ou usar LLMs. A plataforma também será usada por pesquisadores da Universidade Federal do Amazonas em estudos empíricos com estudantes. Os artefatos gerados precisam ser revisados pelo usuário e compartilhados com a equipe."
+  },
+  "personas": [
+    {
+      "name": "Beatriz Rocha",
+      "profile": {
+        "name": "Beatriz Rocha",
+        "age": 21,
+        "techExperienceLevel": "low",
+        "who": {
+          "profession": "Estudante de Graduação em Engenharia de Software da UFAM e estagiária de análise de sistemas.",
+          "educationLevel": "Ensino Superior Incompleto (cursando Engenharia de Software).",
+          "selfDescription": "Sou uma estudante dedicada aos conceitos de Engenharia de Requisitos, mas me sinto insegura ao utilizar novas ferramentas computacionais avançadas. Prefiro rotinas bem estruturadas e me considero cautelosa ao interagir com tecnologias desconhecidas.",
+          "fearsConcernsFrustrations": "Tenho receio de cometer erros ao configurar comandos para Inteligência Artificial e prejudicar os artefatos do projeto. Fico frustrada com interfaces poluídas, termos em inglês não traduzidos e processos que exigem configurações manuais complexas."
+        },
+        "context": {
+          "routineTasks": "Acessa o ambiente virtual de aprendizagem para baixar materiais acadêmicos e envia trabalhos em formato PDF. Também utiliza editores de texto simples para documentar requisitos de projetos das disciplinas."
+        },
+        "experienceWithTechnology": {
+          "likedParts": "Gosta de telas com visual limpo, botões grandes com rótulos claros e mensagens de confirmação após realizar cada ação.",
+          "dislikedParts": "Detesta menus escondidos, termos técnicos de tecnologia sem explicação, formulários extensos e a necessidade de digitar comandos ou prompts sem auxílio.",
+          "devicesUsed": "Utiliza um notebook pessoal básico para estudos e computadores do laboratório da universidade.",
+          "howLearnsNewApplications": "Aprende devagar, assistindo a vídeos demonstrativos detalhados ou pedindo suporte direto a colegas de turma mais experientes.",
+          "stepByStepOrShortcuts": "Prefere estritamente guias passo a passo estruturados e assistentes visuais, evitando o uso de atalhos de teclado ou comandos diretos.",
+          "informationProcessingStyle": "Processa informações de forma sequencial, lendo todo o texto da tela atentamente e apoiando-se em destaques visuais como caixas de ajuda.",
+          "virtualSocialBehaviour": "Possui comportamento reservado em ambientes virtuais, limitando-se a interagir em grupos de mensagens de trabalhos acadêmicos quando necessário."
+        },
+        "problems": {
+          "routineProblems": "Enfrenta dificuldades para estruturar personas e elicitations de requisitos manualmente em chatbots, pois não domina a escrita de prompts. Além disso, perde muito tempo copiando e colando textos entre arquivos de texto e ferramentas de IA.",
+          "howApplicationCanHelp": "A plataforma pode automatizar todo o fluxo de geração de personas e requisitos a partir de uma descrição simples do projeto, sem exigir a criação manual de prompts ou a transferência manual de dados."
+        },
+        "existingSolutions": {
+          "existingTechnologies": "Utiliza editores de texto online para documentação e plataformas abertas de conversação com IA com prompts copiados de terceiros.",
+          "positiveCharacteristics": "As soluções atuais oferecem facilidade de acesso via navegador e permissão para salvar arquivos na nuvem sem custos.",
+          "negativeCharacteristics": "Exigem a cópia e colagem exaustiva de informações entre sistemas, além de não garantirem a rastreabilidade nem a organização automática dos requisitos gerados."
+        }
+      },
+      "functionalRequirements": [
+        {
+          "code": "FR1",
+          "type": "functional",
+          "description": "Permitir a inserção da descrição do projeto de software por meio de um formulário simples sem necessidade de criação manual de prompts.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "E2",
+            "W4"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR2",
+          "type": "functional",
+          "description": "Gerar automaticamente a persona no formato PATHY a partir da descrição do projeto fornecida pelo usuário.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "S3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR3",
+          "type": "functional",
+          "description": "Transferir automaticamente a persona gerada para a etapa de elicitação de requisitos PATHY4RE sem intervenção manual do usuário.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "S3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR4",
+          "type": "functional",
+          "description": "Gerar automaticamente a lista de requisitos funcionais e não funcionais com priorização MoSCoW e rastreabilidade para os atributos da persona.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "S3",
+            "W1"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR5",
+          "type": "functional",
+          "description": "Guiar o usuário através de um assistente passo a passo sequencial para a criação da persona e elicitação dos requisitos.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E5",
+            "E6",
+            "W3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR6",
+          "type": "functional",
+          "description": "Permitir a revisão e edição dos dados da persona e dos requisitos elicitados antes da finalização dos artefatos.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "W3",
+            "W4",
+            "P2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR7",
+          "type": "functional",
+          "description": "Exportar os artefatos de persona e requisitos nos formatos PDF e JSON.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "C1",
+            "P1",
+            "S2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR8",
+          "type": "functional",
+          "description": "Disponibilizar botões com rótulos claros e explícitos para acionar cada funcionalidade do sistema.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E1",
+            "E2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR9",
+          "type": "functional",
+          "description": "Exibir mensagens de confirmação visuais na tela após a conclusão de cada ação realizada pelo usuário.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E1",
+            "W4"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR10",
+          "type": "functional",
+          "description": "Exibir caixas de ajuda explicativas e contextualizadas junto aos campos de entrada e conceitos de Engenharia de Requisitos.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E2",
+            "E6",
+            "W4"
+          ],
+          "edited": false
+        }
+      ],
+      "nonFunctionalRequirements": [
+        {
+          "code": "NFR1",
+          "type": "non_functional",
+          "description": "A interface do sistema deve ser limpa, sem elementos visuais poluídos e sem termos em inglês não traduzidos.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E1",
+            "E2",
+            "W4"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR2",
+          "type": "non_functional",
+          "description": "O sistema deve ser acessível via navegador web e operar satisfatoriamente em notebooks pessoais com hardware básico.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E3",
+            "S2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR3",
+          "type": "non_functional",
+          "description": "O sistema deve disponibilizar um vídeo demonstrativo e tutorial integrado para apoiar o aprendizado de novos usuários.",
+          "moscow": "could",
+          "priority": "low",
+          "derivedFrom": [
+            "E4",
+            "W3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR4",
+          "type": "non_functional",
+          "description": "O sistema deve exibir um indicador visual de progresso e estado de carregamento durante o processamento das solicitações pelas LLMs.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E1",
+            "E6",
+            "W3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR5",
+          "type": "non_functional",
+          "description": "A plataforma não deve exigir o uso de atalhos de teclado ou comandos diretos para navegação e execução de tarefas.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E2",
+            "E5"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR6",
+          "type": "non_functional",
+          "description": "O sistema deve garantir o salvamento automático e a persistência segura dos projetos do usuário na nuvem.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "S2",
+            "W4"
+          ],
+          "edited": false
+        }
+      ]
+    }
+  ]
+}
