@@ -1,0 +1,245 @@
+{
+  "exportedAt": "2026-11-16T23:33:21.223Z",
+  "project": {
+    "name": "SmartPATHY (TCC) - experiência high",
+    "domain": "Engenharia de Software / Engenharia de Requisitos",
+    "description": "Plataforma web para apoiar a Engenharia de Requisitos orientada a personas com o uso de Modelos de Linguagem de Grande Porte (LLMs). A plataforma integra duas metodologias de pesquisa: a SmartPATHY, que gera personas no formato do framework PATHY a partir do contexto de uma aplicação, e a PATHY4RE, que utiliza a persona gerada para elicitar requisitos funcionais e não funcionais com priorização e rastreabilidade. Hoje essas metodologias são aplicadas manualmente: o usuário copia prompts para ferramentas de conversação com LLMs, transfere a persona de uma etapa para outra e organiza os resultados por conta própria. A plataforma deve automatizar esse fluxo, desde a descrição do projeto de software até a exportação da persona e dos requisitos.",
+    "additionalContext": "Os usuários da plataforma são engenheiros de requisitos, analistas de sistemas, desenvolvedores, profissionais de UX/IHC e estudantes de Engenharia de Software. Eles conhecem Engenharia de Requisitos, mas não necessariamente sabem escrever prompts ou usar LLMs. A plataforma também será usada por pesquisadores da Universidade Federal do Amazonas em estudos empíricos com estudantes. Os artefatos gerados precisam ser revisados pelo usuário e compartilhados com a equipe."
+  },
+  "personas": [
+    {
+      "name": "Rodrigo Mendonça",
+      "profile": {
+        "name": "Rodrigo Mendonça",
+        "age": 32,
+        "techExperienceLevel": "high",
+        "who": {
+          "profession": "Engenheiro de Software Sênior e Pesquisador de UX",
+          "educationLevel": "Mestrado em Ciência da Computação",
+          "selfDescription": "Sou um profissional pragmático focado na otimização de processos de desenvolvimento de software e na adoção eficiente de novas tecnologias. Busco constantemente automatizar rotinas manuais para focar na análise crítica da qualidade do software.",
+          "fearsConcernsFrustrations": "Tenho forte receio de perder tempo produtivo executando tarefas operacionais e repetitivas de cópia de dados entre sistemas. Minha maior frustração é utilizar ferramentas lentas, engessadas ou que gerem artefatos sem a devida rastreabilidade."
+        },
+        "context": {
+          "routineTasks": "No meu dia a dia, conduzo o levantamento de requisitos de software, elaboro personas para projetos acadêmicos e corporativos, e realizo revisões técnicas de artefatos com a equipe de desenvolvimento."
+        },
+        "experienceWithTechnology": {
+          "likedParts": "Aprecio plataformas com alta performance, suporte a atalhos de teclado avançados, integrações via APIs e recursos de automação que eliminam trabalho braçal.",
+          "dislikedParts": "Detesto interfaces engessadas com tutoriais passo a passo obrigatórios, assistentes travados, redundância de telas de confirmação e ausência de opções de exportação flexíveis.",
+          "devicesUsed": "Utilizo diariamente um notebook de alta performance com múltiplos monitores, smartphone de última geração e serviços de nuvem sincronizados.",
+          "howLearnsNewApplications": "Aprendo a utilizar novas aplicações explorando diretamente a interface de forma autônoma, testando recursos avançados e recorrendo à documentação apenas se necessário.",
+          "stepByStepOrShortcuts": "Prefiro fortemente o uso de atalhos de teclado, fluxos diretos e comandos rápidos em vez de ser guiado por rotinas passo a passo.",
+          "informationProcessingStyle": "Processo informações de forma rápida e analítica, escaneando dados estruturados, dashboards e registros técnicos para identificar inconsistências em poucos segundos.",
+          "virtualSocialBehaviour": "Participo ativamente de comunidades técnicas online como GitHub e Discord, compartilhando feedbacks detalhados sobre usabilidade e colaborando com outros pesquisadores."
+        },
+        "problems": {
+          "routineProblems": "Atualmente, gasto um tempo excessivo copiando e colando prompts para o ChatGPT, formatando manualmente o modelo PATHY em planilhas e vinculando requisitos sem rastreabilidade automática.",
+          "howApplicationCanHelp": "A plataforma SmartPATHY pode centralizar todo o fluxo de geração da persona e elicitação dos requisitos em um único sistema, automatizando a transferência de contexto e acelerando a exportação dos artefatos."
+        },
+        "existingSolutions": {
+          "existingTechnologies": "Utilizo a interface web de ferramentas de IA generativa como ChatGPT e Claude, além de editores de texto markdown e planilhas eletrônicas.",
+          "positiveCharacteristics": "Gosto da flexibilidade e da capacidade analítica das LLMs atuais para processar prompts descritivos e sugerir requisitos relevantes.",
+          "negativeCharacteristics": "Acho bastante negativo a necessidade de transferência manual de dados entre etapas, a falta de integração nativa do processo de Engenharia de Requisitos e a ausência de rastreabilidade dos itens gerados."
+        }
+      },
+      "functionalRequirements": [
+        {
+          "code": "FR1",
+          "type": "functional",
+          "description": "O sistema deve permitir o cadastro de um projeto de software através do fornecimento da sua descrição e do contexto da aplicação.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "C1",
+            "P2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR2",
+          "type": "functional",
+          "description": "O sistema deve executar a metodologia SmartPATHY para gerar automaticamente uma persona no formato do framework PATHY a partir da descrição do projeto.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "S3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR3",
+          "type": "functional",
+          "description": "O sistema deve permitir a edição e revisão técnica direta de todos os campos da persona PATHY gerada pela LLM.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "W3",
+            "C1",
+            "E2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR4",
+          "type": "functional",
+          "description": "O sistema deve executar a metodologia PATHY4RE utilizando automaticamente a persona gerada para elicitar requisitos funcionais e não funcionais com classificação MoSCoW e priorização.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "P1",
+            "P2",
+            "S3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR5",
+          "type": "functional",
+          "description": "O sistema deve vincular automaticamente cada requisito elicitado aos respectivos códigos dos campos da persona PATHY (W1 a S3) que o motivaram para garantir a rastreabilidade.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "W4",
+            "P1",
+            "S3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR6",
+          "type": "functional",
+          "description": "O sistema deve permitir a exportação dos artefatos gerados (personas e requisitos com rastreabilidade) em múltiplos formatos, incluindo Markdown, JSON e planilhas eletrônicas.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E2",
+            "P2",
+            "S1"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR7",
+          "type": "functional",
+          "description": "O sistema deve disponibilizar atalhos de teclado avançados para navegação rápida, edição de itens e acionamento das ações principais.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E1",
+            "E5"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR8",
+          "type": "functional",
+          "description": "O sistema deve apresentar um painel analítico com visualização estruturada dos requisitos elicitados e suas relações de rastreabilidade com a persona.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "W3",
+            "E6"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR9",
+          "type": "functional",
+          "description": "O sistema deve permitir o compartilhamento de projetos e seus artefatos gerados através de links ou permissões de acesso para revisão colaborativa com a equipe.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "C1",
+            "E7"
+          ],
+          "edited": false
+        },
+        {
+          "code": "FR10",
+          "type": "functional",
+          "description": "O sistema deve disponibilizar integração via API para permitir a exportação e sincronização dos requisitos e personas com outras ferramentas de desenvolvimento.",
+          "moscow": "could",
+          "priority": "low",
+          "derivedFrom": [
+            "E1"
+          ],
+          "edited": false
+        }
+      ],
+      "nonFunctionalRequirements": [
+        {
+          "code": "NFR1",
+          "type": "non_functional",
+          "description": "O sistema deve apresentar tempo de resposta de interface e renderização das operações em no máximo 2 segundos para garantir uma navegação fluida.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "W4",
+            "E1"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR2",
+          "type": "non_functional",
+          "description": "O sistema deve permitir a navegação autônoma pelos fluxos sem impor tutoriais passo a passo obrigatórios ou assistentes travados.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR3",
+          "type": "non_functional",
+          "description": "O sistema deve ser otimizado para exibição e uso em múltiplos monitores e telas de alta resolução.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR4",
+          "type": "non_functional",
+          "description": "O sistema deve garantir a persistência segura e automatizada do estado do projeto em nuvem para evitar perda de dados no fluxo de trabalho.",
+          "moscow": "must",
+          "priority": "high",
+          "derivedFrom": [
+            "W4",
+            "E3"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR5",
+          "type": "non_functional",
+          "description": "O sistema deve eliminar telas e diálogos de confirmação redundantes em ações rotineiras para maximizar a produtividade do usuário.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "W4",
+            "E2"
+          ],
+          "edited": false
+        },
+        {
+          "code": "NFR6",
+          "type": "non_functional",
+          "description": "O sistema deve apresentar as informações e os dados dos artefatos de forma altamente estruturada e facilmente escaneável.",
+          "moscow": "should",
+          "priority": "medium",
+          "derivedFrom": [
+            "E6"
+          ],
+          "edited": false
+        }
+      ]
+    }
+  ]
+}
