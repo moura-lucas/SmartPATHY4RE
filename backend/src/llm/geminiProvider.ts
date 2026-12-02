@@ -14,13 +14,28 @@ export interface GeminiProviderConfig {
   fetch?: typeof fetch; // injectable, so tests never hit the real API
 }
 
-interface GeminiResponse {
-  candidates?: {
-    content?: { parts?: { text?: string; thought?: boolean }[] };
-    finishReason?: string;
+// Interactions API: the answer is in the "model_output" steps; "thought" steps are skipped.
+interface InteractionResponse {
+  status?: string;
+  steps?: {
+    type?: string;
+    content?: { type?: string; text?: string }[];
   }[];
-  promptFeedback?: { blockReason?: string };
+  errors?: { code?: string; message?: string }[];
 }
+
+// "incomplete" means the output was cut short (e.g. max tokens).
+const TRUNCATED_STATUS = "incomplete";
+// Generation-blocked codes: retrying returns the same block.
+const BLOCKED_CODES = new Set([
+  "safety",
+  "recitation",
+  "language",
+  "prohibited_content",
+  "spii",
+  "blocklist",
+  "content_blocked",
+]);
 
 // The provider makes exactly ONE call. Retries are handled by LlmService.
 export class GeminiProvider implements LlmProvider {
@@ -52,57 +67,52 @@ export class GeminiProvider implements LlmProvider {
     const userKey = currentUserKey();
     // z.toJSONSchema() adds "$schema", which Gemini doesn't need
     const { $schema: _ignored, ...schema } = req.jsonSchema;
-    const url = `${BASE_URL}/models/${encodeURIComponent(this.config.model)}:generateContent`;
-
-    let data: GeminiResponse;
+    let data: InteractionResponse;
     try {
-      const res = await this.fetch(url, {
+      const res = await this.fetch(`${BASE_URL}/interactions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "x-goog-api-key": userKey ?? this.config.apiKey, // header, never a query string (avoids leaking it into logs)
         },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: req.system }] },
-          contents: [{ role: "user", parts: [{ text: req.prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseJsonSchema: schema, // structured output
+          model: this.config.model,
+          system_instruction: req.system,
+          input: req.prompt,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema, // structured output
           },
+          store: false, // one-shot call: Google does not need to keep the interaction
         }),
         signal: AbortSignal.timeout(this.timeoutMs), // AC1.6: cancels after 60s
       });
       if (!res.ok) throw await httpError(res, userKey !== undefined);
-      data = (await res.json()) as GeminiResponse;
+      data = (await res.json()) as InteractionResponse;
     } catch (err) {
       throw err instanceof LlmError ? err : toNetworkError(err);
     }
 
-    if (data.promptFeedback?.blockReason) {
-      throw new LlmError(
-        `Prompt blocked by Gemini (${data.promptFeedback.blockReason})`,
-        false,
-      );
+    const blocked = data.errors?.find((e) => e.code && BLOCKED_CODES.has(e.code));
+    if (blocked) {
+      throw new LlmError(`Response blocked by Gemini (${blocked.code})`, false);
     }
 
-    const candidate = data.candidates?.[0];
-    if (candidate?.finishReason === "MAX_TOKENS") {
+    if (data.status === TRUNCATED_STATUS) {
       throw new LlmError("Gemini response was truncated", true, {
         kind: "invalid_response",
       });
     }
 
-    const text =
-      candidate?.content?.parts
-        ?.filter((p) => !p.thought)
-        .map((p) => p.text ?? "")
-        .join("") ?? "";
+    const text = (data.steps ?? [])
+      .filter((step) => step.type === "model_output")
+      .flatMap((step) => step.content ?? [])
+      .filter((part) => part.type === "text")
+      .map((part) => part.text ?? "")
+      .join("");
     if (!text) {
-      const reason = candidate?.finishReason ?? "unknown";
-      throw new LlmError(
-        `Gemini returned no text (finishReason: ${reason})`,
-        reason !== "SAFETY",
-      );
+      throw new LlmError(`Gemini returned no text (status: ${data.status ?? "unknown"})`, true);
     }
     return text;
   }

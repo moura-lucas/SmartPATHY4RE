@@ -2,15 +2,16 @@ import { describe, it, expect, vi } from "vitest";
 import { GeminiProvider, LLM_TIMEOUT_MS } from "./geminiProvider.js";
 import { runWithUserKey } from "./requestKey.js";
 
-const ok = (text: string, finishReason = "STOP") =>
-  new Response(
-    JSON.stringify({
-      candidates: [{ content: { parts: [{ text }] }, finishReason }],
-    }),
-    {
-      status: 200,
-    },
-  );
+// Interactions API response: a "thought" step followed by the model output.
+const interaction = (body: object) => new Response(JSON.stringify(body), { status: 200 });
+const ok = (text: string, status = "completed") =>
+  interaction({
+    status,
+    steps: [
+      { type: "thought", signature: "sig" },
+      { type: "model_output", content: [{ type: "text", text }] },
+    ],
+  });
 
 const req = {
   system: "sys",
@@ -35,19 +36,48 @@ describe("GeminiProvider", () => {
     await expect(make(fetchMock).complete(req)).resolves.toBe('{"a":1}');
 
     const [url, init] = fetchMock.mock.calls[0]!;
-    expect(url).toContain("/models/gemini-test:generateContent");
+    expect(url).toMatch(/\/v1beta\/interactions$/);
     expect(url).not.toContain("test-key");
     expect((init?.headers as Record<string, string>)["x-goog-api-key"]).toBe(
       "test-key",
     );
     expect(JSON.parse(init?.body as string)).toEqual({
-      systemInstruction: { parts: [{ text: "sys" }] },
-      contents: [{ role: "user", parts: [{ text: "p" }] }],
-      generationConfig: {
-        responseMimeType: "application/json",
-        responseJsonSchema: { type: "object" },
+      model: "gemini-test",
+      system_instruction: "sys",
+      input: "p",
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: { type: "object" },
       },
+      store: false,
     });
+  });
+
+  it("ignores thought steps and joins the text of the model output", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
+      interaction({
+        status: "completed",
+        steps: [
+          { type: "thought", content: [{ type: "text", text: "thinking..." }] },
+          {
+            type: "model_output",
+            content: [
+              { type: "text", text: '{"a":' },
+              { type: "text", text: "1}" },
+            ],
+          },
+        ],
+      }),
+    );
+    await expect(make(fetchMock).complete(req)).resolves.toBe('{"a":1}');
+  });
+
+  it("a response with no text is retryable", async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(interaction({ status: "failed", steps: [] }));
+    await expect(make(fetchMock).complete(req)).rejects.toMatchObject({ retryable: true });
   });
 
   it.each([
@@ -97,24 +127,21 @@ describe("GeminiProvider", () => {
     });
   });
 
-  it("blocked prompt is not retryable.", async () => {
+  it("blocked response is not retryable.", async () => {
     const fetchMock = vi
       .fn<typeof fetch>()
       .mockResolvedValue(
-        new Response(
-          JSON.stringify({ promptFeedback: { blockReason: "SAFETY" } }),
-          { status: 200 },
-        ),
+        interaction({ status: "failed", steps: [], errors: [{ code: "safety", message: "blocked" }] }),
       );
     await expect(make(fetchMock).complete(req)).rejects.toMatchObject({
       retryable: false,
     });
   });
 
-  it("truncated response (MAX_TOKENS) is retryable.", async () => {
+  it("truncated response (status incomplete) is retryable.", async () => {
     const fetchMock = vi
       .fn<typeof fetch>()
-      .mockResolvedValue(ok('{"a":', "MAX_TOKENS"));
+      .mockResolvedValue(ok('{"a":', "incomplete"));
     await expect(make(fetchMock).complete(req)).rejects.toMatchObject({
       retryable: true,
       kind: "invalid_response",

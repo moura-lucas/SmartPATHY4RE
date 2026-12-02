@@ -8,7 +8,7 @@ it("fails with a clear message when GEMINI_API_KEY is not set.", () => {
 });
 it("accepts the key and applies defaults", () => {
   expect(loadEnv({ DATABASE_URL: "mysql://localhost/db", GEMINI_API_KEY: "k", KEY_ENCRYPTION_SECRET: SECRET })).toMatchObject({
-    LLM_MODEL: "gemini-3.5-flash",
+    LLM_MODEL: "gemini-3.5-flash-lite",
     PORT: 4000,
   });
 });
