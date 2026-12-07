@@ -185,7 +185,7 @@ export function buildDocxDocument(data: ProjectExport): Document {
 
   return new Document({
     title: `${cleanText(project.name)} — PATHY report`,
-    creator: "SmartPATHY",
+    creator: "UPRIGHT",
     sections: [{ children: [...header, ...body] }],
   });
 }

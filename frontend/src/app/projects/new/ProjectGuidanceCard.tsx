@@ -13,7 +13,7 @@ export function ProjectGuidanceCard({ className }: { className?: string }) {
   return (
     <InfoCard title="Why is this information important?" className={className}>
       <p>
-        The information you provide will be used by SmartPATHY to generate PATHY-aligned personas
+        The information you provide will be used by UPRIGHT to generate PATHY-aligned personas
         that accurately reflect your application context.
       </p>
       <div className="mt-4 border-t border-violet-200 pt-4 dark:border-violet-900">

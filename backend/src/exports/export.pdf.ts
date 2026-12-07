@@ -185,7 +185,7 @@ export function buildPdfDocument(data: ProjectExport): TDocumentDefinitions {
   return {
     pageSize: "A4", // AC10.3
     pageMargins: [48, 48, 48, 56],
-    info: { title: `${project.name} — PATHY report`, creator: "SmartPATHY" },
+    info: { title: `${project.name} — PATHY report`, creator: "UPRIGHT" },
     defaultStyle: { font: "Roboto", fontSize: 10, lineHeight: 1.25 },
     styles: {
       h1: { fontSize: 20, bold: true, margin: [0, 2, 0, 12] },

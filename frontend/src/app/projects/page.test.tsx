@@ -21,6 +21,6 @@ describe("ProjectsPage", () => {
     vi.mocked(listProjects).mockResolvedValue([]);
     render(await ProjectsPage());
 
-    expect(screen.getByRole("heading", { name: "Welcome to SmartPATHY" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Welcome to UPRIGHT" })).toBeInTheDocument();
   });
 });

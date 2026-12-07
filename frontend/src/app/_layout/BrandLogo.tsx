@@ -1,4 +1,4 @@
-/** The SmartPATHY mark from the thesis prototype; app/icon.svg is the same drawing. */
+/** The platform mark from the thesis prototype; app/icon.svg is the same drawing. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
@@ -22,7 +22,7 @@ export function BrandLogo() {
     <span className="inline-flex items-center gap-2 text-lg font-semibold">
       <LogoMark className="size-8 shrink-0 text-brand dark:text-violet-300" />
       <span>
-        Smart<span className="text-brand dark:text-violet-300">PATHY</span>
+        UP<span className="text-brand dark:text-violet-300">RIGHT</span>
       </span>
     </span>
   );
