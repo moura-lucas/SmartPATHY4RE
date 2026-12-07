@@ -15,7 +15,7 @@ export function EmptyDashboard() {
       className="mt-8 rounded-lg border border-zinc-200 p-6 sm:p-8 dark:border-zinc-800"
     >
       <h2 id="welcome-heading" className="text-xl font-semibold">
-        Welcome to SmartPATHY
+        Welcome to UPRIGHT
       </h2>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
         You do not have any projects yet. Each project goes through these stages:

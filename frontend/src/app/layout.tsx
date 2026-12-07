@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SmartPATHY",
+  title: "UPRIGHT",
   description: "Generate PATHY personas and requirements with AI",
 };
 

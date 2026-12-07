@@ -100,7 +100,7 @@ function personaSheet(workbook: ExcelJS.Workbook, profiles: Persona[]) {
 export function buildXlsxWorkbook(data: ProjectExport): ExcelJS.Workbook {
   const { personas } = data;
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "SmartPATHY";
+  workbook.creator = "UPRIGHT";
   workbook.created = new Date(data.exportedAt);
 
   if (personas.some((persona) => persona.functionalRequirements)) {

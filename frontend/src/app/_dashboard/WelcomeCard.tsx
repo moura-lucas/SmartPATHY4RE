@@ -11,9 +11,9 @@ const STEPS = [
 /** Figure 27. A dashboard without projects shows EmptyDashboard, which covers the same ground. */
 export function WelcomeCard() {
   return (
-    <InfoCard title="Welcome to SmartPATHY" className="mt-10">
+    <InfoCard title="Welcome to UPRIGHT" className="mt-10">
       <p>
-        SmartPATHY helps you generate PATHY-aligned personas and software requirements using
+        UPRIGHT helps you generate PATHY-aligned personas and software requirements using
         AI-powered automation.
       </p>
       <ol className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">

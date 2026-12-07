@@ -28,7 +28,7 @@ describe("Dashboard", () => {
   it("shows the welcome card with the workflow stages alongside the projects", async () => {
     await renderDashboard();
 
-    const card = screen.getByRole("region", { name: "Welcome to SmartPATHY" });
+    const card = screen.getByRole("region", { name: "Welcome to UPRIGHT" });
     expect(within(card).getAllByRole("listitem")).toHaveLength(4);
   });
 
@@ -58,7 +58,7 @@ describe("Dashboard", () => {
     vi.mocked(listProjects).mockResolvedValue([]);
     await renderDashboard();
 
-    expect(screen.getByRole("heading", { name: "Welcome to SmartPATHY" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Welcome to UPRIGHT" })).toBeInTheDocument();
     const steps = screen.getAllByRole("listitem").map((li) => li.querySelector("p")?.textContent);
     expect(steps).toEqual([
       "Create a project",
