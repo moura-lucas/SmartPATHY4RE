@@ -40,7 +40,7 @@ services:
       DATABASE_URL: mysql://smartpathy:${DB_PASSWORD:?}@db:3306/smartpathy
       GEMINI_API_KEY: ${GEMINI_API_KEY:?}
       KEY_ENCRYPTION_SECRET: ${KEY_ENCRYPTION_SECRET:?}
-      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
       PORT: "4000"
       CORS_ORIGIN: https://${DOMAIN:?}
       LEGACY_OWNER_EMAIL: ${LEGACY_OWNER_EMAIL:-}
