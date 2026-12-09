@@ -3,11 +3,16 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/app/_layout/Breadcrumb";
 import { BuildingIcon, CloseIcon, UserIcon } from "@/app/_layout/icons";
 import { getPersonas, getProject, getRequirements } from "@/lib/api";
+import { personaQuery } from "@/lib/personas";
 import { ExportForm, type ExportablePersona } from "./ExportForm";
 import type { ReactNode } from "react";
 
-export default async function ExportPage({ params }: PageProps<"/projects/[id]/export">) {
+export default async function ExportPage({
+  params,
+  searchParams,
+}: PageProps<"/projects/[id]/export">) {
   const { id } = await params;
+  const { persona: requested } = await searchParams;
   const [project, personas] = await Promise.all([getProject(id), getPersonas(id)]);
   if (!project) notFound();
 
@@ -26,6 +31,9 @@ export default async function ExportPage({ params }: PageProps<"/projects/[id]/e
   );
 
   const projectHref = `/projects/${project.id}`;
+  // Coming from the requirements screen: start with that persona and go back there.
+  const origin = personas?.find((persona) => persona.id === requested);
+  const closeHref = origin ? `${projectHref}/requirements${personaQuery(origin.id)}` : projectHref;
   const onlyPersona = personas?.length === 1 ? personas[0] : undefined;
 
   return (
@@ -45,7 +53,7 @@ export default async function ExportPage({ params }: PageProps<"/projects/[id]/e
           </p>
         </div>
         {exportable.length > 0 && (
-          <Link href={projectHref} className="btn-secondary gap-2">
+          <Link href={closeHref} className="btn-secondary gap-2">
             <CloseIcon className="size-4" />
             Close
           </Link>
@@ -91,7 +99,11 @@ export default async function ExportPage({ params }: PageProps<"/projects/[id]/e
               />
             )}
           </section>
-          <ExportForm projectId={project.id} personas={exportable} />
+          <ExportForm
+            projectId={project.id}
+            personas={exportable}
+            initialPersonaId={origin?.id}
+          />
         </>
       )}
     </main>

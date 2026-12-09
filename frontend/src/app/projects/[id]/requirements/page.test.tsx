@@ -74,6 +74,26 @@ describe("RequirementsPage", () => {
     );
   });
 
+  it("links to the export of the selected persona", async () => {
+    vi.mocked(getPersonas).mockResolvedValue([
+      buildPersona(),
+      buildPersona({ id: "persona-2", name: "Bruno" }),
+    ]);
+    await renderPage("project-1", { persona: "persona-2" });
+
+    expect(screen.getByRole("link", { name: "Export" })).toHaveAttribute(
+      "href",
+      "/projects/project-1/export?persona=persona-2",
+    );
+  });
+
+  it("does not offer the export while there are no requirements", async () => {
+    vi.mocked(getRequirements).mockResolvedValue([]);
+    await renderPage();
+
+    expect(screen.queryByRole("link", { name: "Export" })).not.toBeInTheDocument();
+  });
+
   it("offers to generate requirements when there are none yet (AC6.8)", async () => {
     vi.mocked(getRequirements).mockResolvedValue([]);
     await renderPage();

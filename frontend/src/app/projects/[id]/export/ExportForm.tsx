@@ -75,13 +75,18 @@ function toggled<T>(items: T[], item: T): T[] {
 export function ExportForm({
   projectId,
   personas,
+  initialPersonaId,
 }: {
   projectId: string;
   personas: ExportablePersona[];
+  /** Starts with only this persona selected. */
+  initialPersonaId?: string;
 }) {
   const [format, setFormat] = useState<ExportFormat>("pdf");
-  // AC15.2: everything is selected by default.
-  const [personaIds, setPersonaIds] = useState(() => personas.map(({ id }) => id));
+  // AC15.2: everything is selected by default, unless the user came from one persona.
+  const [personaIds, setPersonaIds] = useState(() =>
+    initialPersonaId ? [initialPersonaId] : personas.map(({ id }) => id),
+  );
   const [include, setInclude] = useState<ExportContent[]>([...EXPORT_CONTENTS]);
 
   const chosen = personas.filter(({ id }) => personaIds.includes(id));
