@@ -18,8 +18,13 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-async function renderPage() {
-  render(await ExportPage({ params: Promise.resolve({ id: "project-1" }) } as never));
+async function renderPage(query: Record<string, string> = {}) {
+  render(
+    await ExportPage({
+      params: Promise.resolve({ id: "project-1" }),
+      searchParams: Promise.resolve(query),
+    } as never),
+  );
 }
 
 describe("ExportPage", () => {
@@ -48,6 +53,37 @@ describe("ExportPage", () => {
     expect(context.getByText("Ana (Age: 34)")).toBeInTheDocument();
     expect(context.getByText("Nurse")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Close" })).toHaveAttribute("href", "/projects/project-1");
+  });
+
+  describe("with more than one persona", () => {
+    beforeEach(() => {
+      vi.mocked(getPersonas).mockResolvedValue([
+        buildPersona(),
+        buildPersona({ id: "persona-2", name: "Bruno" }),
+      ]);
+    });
+
+    it("starts with the persona of the requirements screen and goes back to it", async () => {
+      await renderPage({ persona: "persona-2" });
+
+      expect(screen.getByRole("checkbox", { name: /Bruno/ })).toBeChecked();
+      expect(screen.getByRole("checkbox", { name: /Ana/ })).not.toBeChecked();
+      expect(screen.getByRole("link", { name: "Close" })).toHaveAttribute(
+        "href",
+        "/projects/project-1/requirements?persona=persona-2",
+      );
+    });
+
+    it.each<Record<string, string>>([{}, { persona: "missing" }])(
+      "selects every persona for the query %o (AC15.2)",
+      async (query) => {
+        await renderPage(query);
+
+        expect(screen.getByRole("checkbox", { name: /Bruno/ })).toBeChecked();
+        expect(screen.getByRole("checkbox", { name: /Ana/ })).toBeChecked();
+        expect(screen.getByRole("link", { name: "Close" })).toHaveAttribute("href", "/projects/project-1");
+      },
+    );
   });
 
   it("does not offer the export without a persona", async () => {

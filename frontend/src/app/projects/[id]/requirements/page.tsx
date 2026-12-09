@@ -5,6 +5,7 @@ import { personaQuery, selectPersona } from "@/lib/personas";
 import { GenerateRequirementsButton } from "../persona/GenerateRequirementsButton";
 import { PersonaSwitcher } from "../persona/PersonaSwitcher";
 import { Breadcrumb } from "@/app/_layout/Breadcrumb";
+import { UploadIcon } from "@/app/_layout/icons";
 import { GenerateMoreRequirementsButton } from "./GenerateMoreRequirementsButton";
 import { RequirementsSummary } from "./RequirementsSummary";
 import { RequirementsTable } from "./RequirementsTable";
@@ -27,16 +28,19 @@ export default async function RequirementsPage({
   );
 
   // AC6.9
+  const breadcrumb = (
+    <Breadcrumb
+      items={[
+        { label: "Projects", href: "/projects" },
+        { label: project.name, href: `/projects/${project.id}` },
+        { label: "Persona", href: personaHref },
+        { label: "Requirements" },
+      ]}
+    />
+  );
   const header = (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Projects", href: "/projects" },
-          { label: project.name, href: `/projects/${project.id}` },
-          { label: "Persona", href: personaHref },
-          { label: "Requirements" },
-        ]}
-      />
+      {breadcrumb}
       <h1 className="mt-4 text-2xl font-semibold">Requirements</h1>
     </>
   );
@@ -98,7 +102,17 @@ export default async function RequirementsPage({
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10">
-      {header}
+      {breadcrumb}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold">Requirements</h1>
+        <Link
+          href={`/projects/${project.id}/export${personaQuery(persona.id)}`}
+          className="btn-secondary gap-2"
+        >
+          <UploadIcon className="size-4" />
+          Export
+        </Link>
+      </div>
       {switcher}
 
       <RequirementsSummary
